@@ -14,9 +14,9 @@
 
 import CodePrinting
 import Foundation
-import OrderedCollections
 import SwiftExtract
 import SwiftJavaConfigurationShared
+import SwiftJavaShared
 import SwiftJavaJNICore
 
 // MARK: Defaults

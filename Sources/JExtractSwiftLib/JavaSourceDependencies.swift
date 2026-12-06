@@ -12,9 +12,9 @@
 //
 //===----------------------------------------------------------------------===//
 
-import OrderedCollections
 import SwiftExtract
 import SwiftJavaConfigurationShared
+import SwiftJavaShared
 import SwiftParser
 import SwiftSyntax
 
