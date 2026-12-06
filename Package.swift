@@ -385,17 +385,8 @@ let package = Package(
         "SwiftExtractConfigurationShared",
       ],
       path: "Sources/SwiftExtract",
-      resources: [
-        // Holds the `dummy.json` placeholder so SwiftPM emits a `Bundle.module`
-        // for this target. The real `static-build-config.json` is generated at
-        // build time by the `_StaticBuildConfigPlugin` build tool below.
-        .process("Resources")
-      ],
       swiftSettings: [
         .swiftLanguageMode(.v5)
-      ],
-      plugins: [
-        .plugin(name: "_StaticBuildConfigPlugin")
       ]
     ),
 
@@ -420,14 +411,6 @@ let package = Package(
       ]
     ),
 
-    .executableTarget(
-      name: "StaticBuildConfigPluginExecutable",
-      dependencies: [
-        .product(name: "Subprocess", package: "swift-subprocess"),
-        .product(name: "SwiftIfConfig", package: "swift-syntax"),
-      ]
-    ),
-
     // Dev-time tool: regenerates the "Supported configuration options" table in
     // `Sources/SwiftJavaDocumentation/Documentation.docc/SwiftJavaConfigFile.md`
     // straight from the doc comments on `Configuration.swift` and the enums it
@@ -443,14 +426,6 @@ let package = Package(
         .product(name: "ArgumentParser", package: "swift-argument-parser"),
       ],
       path: "Sources/GenerateConfigDocs"
-    ),
-
-    .plugin(
-      name: "_StaticBuildConfigPlugin",
-      capability: .buildTool(),
-      dependencies: [
-        "StaticBuildConfigPluginExecutable"
-      ]
     ),
 
     .plugin(
