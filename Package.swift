@@ -38,7 +38,7 @@ let package = Package(
       revision: "f2eb39d009b0ce1fb5e5e620edb48aaa32a9ccd4"),
     .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "604.0.0"),
     .package(url: "https://github.com/apple/swift-argument-parser.git", exact: "1.8.2"),
-    .package(url: "https://github.com/apple/swift-system.git", exact: "1.9.0"),
+    .package(url: "https://github.com/apple/swift-system.git", exact: "1.9.1"),
     .package(url: "https://github.com/apple/swift-log.git", exact: "1.17.2"),
     .package(url: "https://github.com/apple/swift-collections.git", from: "1.3.0"),
     .package(
